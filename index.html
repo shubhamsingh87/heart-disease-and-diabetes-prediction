@@ -3,487 +3,731 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MedPredict | XAI-Powered Clinical Diagnostics</title>
+    <title>MedPredict AI | XAI-Powered Clinical Diagnostics</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Syne:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
 <body>
 
-    <!-- ─── NAVBAR ─────────────────────────────────────────── -->
-    <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
-        <div class="container">
-            <a class="navbar-brand" href="#home">
-                <span class="brand-med">MED</span><span class="brand-predict">PREDICT</span>
-                <span class="brand-dot"></span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#testing">Diagnostics</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                    <li class="nav-item ms-lg-3">
-                        <a href="#testing" class="btn btn-nav-cta">Start Analysis</a>
-                    </li>
-                </ul>
-            </div>
+<!-- ─── NAVBAR ────────────────────────────────────────────── -->
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="#home">
+            <div class="brand-icon"><i class="bi bi-activity"></i></div>
+            <span class="brand-med">MED</span><span class="brand-predict">PREDICT</span>
+            <span class="brand-dot"></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#testing">Diagnostics</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item ms-lg-2">
+                    <a href="#testing" class="btn btn-nav-cta">
+                        <i class="bi bi-lightning-fill me-1"></i>Start Analysis
+                    </a>
+                </li>
+            </ul>
         </div>
-    </nav>
+    </div>
+</nav>
 
-    <!-- ─── HERO ───────────────────────────────────────────── -->
-    <section id="home" class="hero-section">
-        <div class="hero-bg-grid"></div>
-        <div class="hero-orb hero-orb-1"></div>
-        <div class="hero-orb hero-orb-2"></div>
-        <div class="container position-relative">
-            <div class="row align-items-center min-vh-100 py-5">
-                <div class="col-lg-6 hero-content">
-                    <div class="badge-pill mb-4">
-                        <span class="badge-dot"></span> XAI-Powered Clinical Engine
-                    </div>
-                    <h1 class="hero-title">
-                        Predicting Risks.<br>
-                        <span class="hero-title-accent">Explaining Results.</span>
-                    </h1>
-                    <p class="hero-sub">
-                        An advanced clinical toolkit for healthcare professionals.
-                        Harness Explainable AI to assess cardiac and metabolic risk
-                        with full diagnostic transparency.
-                    </p>
-                    <div class="hero-stats row g-3 mb-5">
-                        <div class="col-4">
-                            <div class="stat-chip">
-                                <span class="stat-num">97%</span>
-                                <span class="stat-label">Accuracy</span>
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <div class="stat-chip">
-                                <span class="stat-num">2</span>
-                                <span class="stat-label">Disease Models</span>
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <div class="stat-chip">
-                                <span class="stat-num">XAI</span>
-                                <span class="stat-label">Explainable</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="d-flex gap-3 flex-wrap">
-                        <a href="#testing" class="btn btn-primary-custom btn-lg">
-                            <i class="bi bi-activity me-2"></i>Start Prediction
-                        </a>
-                        <a href="#about" class="btn btn-ghost-custom btn-lg">
-                            Technical Overview <i class="bi bi-arrow-right ms-1"></i>
-                        </a>
-                    </div>
+<!-- ─── HERO ──────────────────────────────────────────────── -->
+<section id="home" class="hero-section">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center min-vh-100 py-5">
+            <div class="col-lg-6 hero-content">
+                <div class="badge-pill mb-4">
+                    <span class="badge-dot"></span>
+                    XAI-Powered Clinical Engine &nbsp;·&nbsp; B.Tech Final Year 2026
                 </div>
-                <div class="col-lg-6 text-center mt-5 mt-lg-0">
-                    <div class="hero-img-wrapper">
-                        <img src="{{ url_for('static', filename='home_image.webp') }}" alt="AI Medical Interface" class="hero-img">
-                        <div class="hero-img-ring hero-img-ring-1"></div>
-                        <div class="hero-img-ring hero-img-ring-2"></div>
-                        <div class="floating-card fc-top">
-                            <i class="bi bi-heart-pulse-fill text-danger"></i>
-                            <span>Cardiac Risk Analysis</span>
-                        </div>
-                        <div class="floating-card fc-bottom">
-                            <i class="bi bi-droplet-fill text-info"></i>
-                            <span>Diabetes Screening</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="hero-scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
-
-    <!-- ─── ABOUT ──────────────────────────────────────────── -->
-    <section id="about" class="about-section section-padding">
-        <div class="container">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-6 order-lg-2">
-                    <div class="about-image-frame">
-                        <img src="{{ url_for('static', filename='about_image.png') }}" alt="Clinical Prediction Interface" class="about-img">
-                        <div class="about-img-badge">
-                            <i class="bi bi-shield-check-fill"></i>
-                            <div>
-                                <strong>Clinically Validated</strong>
-                                <small>UCI & Pima Datasets</small>
-                            </div>
-                        </div>
-                        <div class="about-accent-lines"></div>
-                    </div>
-                </div>
-                <div class="col-lg-6 order-lg-1">
-                    <span class="section-eyebrow">Precision Health Technology</span>
-                    <h2 class="section-title">The Intelligence<br>Behind the Diagnosis</h2>
-                    <p class="section-sub">
-                        In an era of data-driven medicine, MedPredict provides healthcare professionals
-                        with a sophisticated diagnostic companion that identifies patterns preceding
-                        clinical symptoms of chronic conditions.
-                    </p>
-
-                    <div class="feature-list">
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="bi bi-cpu"></i>
-                            </div>
-                            <div>
-                                <h5>Explainable AI (XAI)</h5>
-                                <p>Integrating LIME & SHAP to reveal exactly which patient biomarkers drive high-risk scores.</p>
-                            </div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="bi bi-database-check"></i>
-                            </div>
-                            <div>
-                                <h5>Validated Clinical Data</h5>
-                                <p>Models trained on globally recognized UCI Cleveland & Pima Indian datasets.</p>
-                            </div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="bi bi-file-earmark-medical"></i>
-                            </div>
-                            <div>
-                                <h5>Instant Diagnostic Reports</h5>
-                                <p>Generate printable clinical reports with confidence scores and risk breakdowns.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tech-tags mt-4">
-                        <span class="tech-tag">Random Forest</span>
-                        <span class="tech-tag">SVM</span>
-                        <span class="tech-tag">SHAP</span>
-                        <span class="tech-tag">LIME</span>
-                        <span class="tech-tag">Flask API</span>
-                        <span class="tech-tag">Scikit-Learn</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ─── DIAGNOSTIC PORTAL ─────────────────────────────── -->
-    <section id="testing" class="testing-section section-padding">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="section-eyebrow">AI Diagnostic Portal</span>
-                <h2 class="section-title">Clinical Analysis Engine</h2>
-                <p class="section-sub mx-auto" style="max-width:560px">
-                    Enter patient biomarkers below. The AI model will assess risk probability and
-                    provide an explainable breakdown of contributing factors.
+                <h1 class="hero-title">
+                    Predicting Risk.<br>
+                    <span class="hero-title-accent">Explaining Every</span><br>
+                    <span class="hero-title-accent">Decision.</span>
+                </h1>
+                <p class="hero-sub">
+                    An advanced clinical AI toolkit for healthcare professionals. 
+                    Harness Explainable AI to assess cardiac &amp; metabolic risk with 
+                    full diagnostic transparency — powered by Random Forest models.
                 </p>
-            </div>
-
-            <!-- Patient Admin Info -->
-            <div class="row justify-content-center mb-4">
-                <div class="col-lg-10">
-                    <div class="admin-card">
-                        <div class="admin-card-header">
-                            <i class="bi bi-person-vcard-fill me-2"></i> Patient Information
-                        </div>
-                        <div class="row g-3 p-4">
-                            <div class="col-md-6">
-                                <label class="form-label-custom">PATIENT FULL NAME</label>
-                                <input type="text" class="form-control form-control-custom" id="pName" placeholder="e.g. John Doe">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label-custom">LABORATORY / CLINIC</label>
-                                <input type="text" class="form-control form-control-custom" id="lName" placeholder="e.g. City Medical Centre">
-                            </div>
+                <div class="row g-3 mb-5 hero-stats">
+                    <div class="col-4">
+                        <div class="stat-chip">
+                            <span class="stat-num" data-count="97">0</span><span class="stat-num">%</span>
+                            <span class="stat-label">Model Accuracy</span>
                         </div>
                     </div>
+                    <div class="col-4">
+                        <div class="stat-chip">
+                            <span class="stat-num">2</span>
+                            <span class="stat-label">AI Disease Models</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-chip">
+                            <span class="stat-num">XAI</span>
+                            <span class="stat-label">Explainable AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="#testing" class="btn btn-primary-custom">
+                        <i class="bi bi-activity me-2"></i>Start Prediction
+                    </a>
+                    <a href="#about" class="btn btn-ghost-custom">
+                        Technical Overview <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
                 </div>
             </div>
-
-            <!-- Diagnostic Forms -->
-            <div class="row g-4 justify-content-center">
-
-                <!-- ── HEART FORM ── -->
-                <div class="col-lg-6">
-                    <div class="diag-card diag-card-heart">
-                        <div class="diag-card-header">
-                            <div class="diag-header-icon diag-icon-heart">
-                                <i class="bi bi-heart-pulse-fill"></i>
-                            </div>
-                            <div>
-                                <h5>Cardio Risk Analysis</h5>
-                                <small>UCI Cleveland Heart Disease Dataset — 13 Biomarkers</small>
-                            </div>
+            <div class="col-lg-6 text-center mt-5 mt-lg-0">
+                <div class="hero-img-wrapper">
+                    <img src="{{ url_for('static', filename='home_image.webp') }}" alt="MedPredict AI Interface" class="hero-img">
+                    <div class="hero-img-ring hero-img-ring-1"></div>
+                    <div class="hero-img-ring hero-img-ring-2"></div>
+                    <div class="floating-card fc-top">
+                        <i class="bi bi-heart-pulse-fill text-danger"></i>
+                        <div>
+                            <small>Cardiac Risk</small>
+                            <strong>Analysis Active</strong>
                         </div>
-                        <form id="heartForm" novalidate>
-                            <div class="row g-3 mt-1">
-                                <div class="col-6">
-                                    <label class="form-label-custom">AGE <span class="unit">(years)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="age" placeholder="e.g. 52" min="1" max="120" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">SEX <span class="unit">(1=M, 0=F)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="sex" placeholder="0 or 1" min="0" max="1" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">CHEST PAIN TYPE <span class="unit">(0–3)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="cp" placeholder="0–3" min="0" max="3" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">RESTING BP <span class="unit">(mmHg)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="trestbps" placeholder="e.g. 130" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">CHOLESTEROL <span class="unit">(mg/dL)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="chol" placeholder="e.g. 250" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">FASTING BS <span class="unit">(1 if &gt;120)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="fbs" placeholder="0 or 1" min="0" max="1" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">RESTING ECG <span class="unit">(0–2)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="restecg" placeholder="0–2" min="0" max="2" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">MAX HEART RATE <span class="unit">(bpm)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="thalach" placeholder="e.g. 150" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">EXERCISE ANGINA <span class="unit">(1=Y)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="exang" placeholder="0 or 1" min="0" max="1" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">OLDPEAK <span class="unit">(ST depression)</span></label>
-                                    <input type="number" step="0.1" class="form-control form-control-custom" name="oldpeak" placeholder="e.g. 1.5" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">SLOPE <span class="unit">(0–2)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="slope" placeholder="0–2" min="0" max="2" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">CA <span class="unit">(0–3 vessels)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="ca" placeholder="0–3" min="0" max="3" required>
-                                </div>
-                                <div class="col-12">
-                                    <label class="form-label-custom">THALASSEMIA <span class="unit">(1=Normal, 2=Fixed, 3=Reversible)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="thal" placeholder="1, 2, or 3" min="1" max="3" required>
-                                </div>
-                            </div>
-                            <button type="button" class="btn btn-diag btn-diag-heart w-100 mt-4" onclick="generateReport('heart')">
-                                <i class="bi bi-activity me-2"></i>ANALYZE CARDIAC RISK
-                            </button>
-                        </form>
                     </div>
-                </div>
-
-                <!-- ── DIABETES FORM ── -->
-                <div class="col-lg-6">
-                    <div class="diag-card diag-card-diabetes">
-                        <div class="diag-card-header">
-                            <div class="diag-header-icon diag-icon-diabetes">
-                                <i class="bi bi-droplet-fill"></i>
-                            </div>
-                            <div>
-                                <h5>Diabetes Screening</h5>
-                                <small>Pima Indian Diabetes Dataset — 8 Biomarkers</small>
-                            </div>
-                        </div>
-                        <form id="diabetesForm" novalidate>
-                            <div class="row g-3 mt-1">
-                                <div class="col-6">
-                                    <label class="form-label-custom">PREGNANCIES <span class="unit">(count)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="preg" placeholder="e.g. 2" min="0" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">GLUCOSE <span class="unit">(mg/dL)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="glucose" placeholder="e.g. 120" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">BLOOD PRESSURE <span class="unit">(mmHg)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="bp" placeholder="e.g. 80" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">SKIN THICKNESS <span class="unit">(mm)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="skin" placeholder="e.g. 20" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">INSULIN <span class="unit">(μU/mL)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="insulin" placeholder="e.g. 79" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">BMI <span class="unit">(kg/m²)</span></label>
-                                    <input type="number" step="0.1" class="form-control form-control-custom" name="bmi" placeholder="e.g. 26.5" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">DIABETES PEDIGREE <span class="unit">(DPF)</span></label>
-                                    <input type="number" step="0.001" class="form-control form-control-custom" name="dpf" placeholder="e.g. 0.627" required>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label-custom">AGE <span class="unit">(years)</span></label>
-                                    <input type="number" class="form-control form-control-custom" name="age" placeholder="e.g. 35" min="1" max="120" required>
-                                </div>
-                            </div>
-                            <button type="button" class="btn btn-diag btn-diag-diabetes w-100 mt-4" onclick="generateReport('diabetes')">
-                                <i class="bi bi-droplet me-2"></i>ANALYZE DIABETES RISK
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ─── RESULT MODAL ──────────────────────────────────── -->
-    <div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content report-modal">
-                <div class="modal-header report-modal-header">
-                    <div class="report-header-logo">
-                        <span class="brand-med">MED</span><span class="brand-predict">PREDICT</span>
-                        <span class="brand-dot"></span>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <!-- Loading State -->
-                    <div id="modalLoading" class="text-center py-5" style="display:none;">
-                        <div class="loading-pulse mb-3">
-                            <div class="pulse-ring"></div>
-                            <i class="bi bi-heart-pulse loading-icon"></i>
-                        </div>
-                        <p class="text-muted mt-3">Running AI Diagnostic Engine...</p>
-                    </div>
-
-                    <!-- Result Content -->
-                    <div id="modalResult">
-                        <div class="row g-3 mb-4">
-                            <div class="col-sm-6">
-                                <div class="report-info-pill">
-                                    <span class="rip-label"><i class="bi bi-person me-1"></i>Patient</span>
-                                    <span class="rip-value" id="outName">—</span>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="report-info-pill">
-                                    <span class="rip-label"><i class="bi bi-building-fill-cross me-1"></i>Laboratory</span>
-                                    <span class="rip-value" id="outLab">—</span>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="report-info-pill">
-                                    <span class="rip-label"><i class="bi bi-calendar me-1"></i>Date</span>
-                                    <span class="rip-value" id="outDate">—</span>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="report-info-pill">
-                                    <span class="rip-label"><i class="bi bi-cpu me-1"></i>Model</span>
-                                    <span class="rip-value" id="outModel">—</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Risk Alert -->
-                        <div id="resultAlert" class="result-alert mb-4">
-                            <div class="result-alert-icon" id="outIcon">
-                                <i class="bi bi-heart-pulse-fill"></i>
-                            </div>
-                            <div>
-                                <div class="result-alert-label">AI Assessment Result</div>
-                                <div class="result-alert-status" id="outResult">—</div>
-                            </div>
-                            <div class="result-confidence ms-auto">
-                                <div class="confidence-ring" id="outConfidenceRing">
-                                    <svg viewBox="0 0 60 60">
-                                        <circle cx="30" cy="30" r="25" stroke-dasharray="157" stroke-dashoffset="157" id="confCircle"></circle>
-                                    </svg>
-                                    <span id="outConfidenceText">0%</span>
-                                </div>
-                                <small>Confidence</small>
-                            </div>
-                        </div>
-
-                        <!-- XAI Explanation -->
-                        <div class="xai-box mb-4">
-                            <div class="xai-header">
-                                <i class="bi bi-lightbulb-fill me-2"></i>
-                                Explainable AI — Contributing Factors
-                            </div>
-                            <p id="outXAI" class="xai-text">—</p>
-                        </div>
-
-                        <!-- Disclaimer -->
-                        <div class="disclaimer-box">
-                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                            <strong>Clinical Disclaimer:</strong> This AI assessment is a decision-support tool only. 
-                            All results must be interpreted by a licensed healthcare professional. 
-                            Do not use as a sole basis for clinical decisions.
-                        </div>
-
-                        <div class="d-flex gap-3 mt-4">
-                            <button class="btn btn-primary-custom flex-fill" onclick="window.print()">
-                                <i class="bi bi-printer me-2"></i>Print Report
-                            </button>
-                            <button class="btn btn-ghost-custom flex-fill" data-bs-dismiss="modal">
-                                Close
-                            </button>
+                    <div class="floating-card fc-bottom">
+                        <i class="bi bi-droplet-fill" style="color:var(--blue)"></i>
+                        <div>
+                            <small>Diabetes</small>
+                            <strong>Screening Ready</strong>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    <div class="hero-scroll-indicator">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
 
-    <!-- ─── CONTACT ────────────────────────────────────────── -->
-    <section id="contact" class="contact-section section-padding">
-        <div class="container">
-            <div class="contact-card">
-                <div class="row g-4 align-items-center">
-                    <div class="col-md-7">
-                        <span class="section-eyebrow" style="color:#60a5fa">Get In Touch</span>
-                        <h2 class="section-title text-white mt-2">Let's Connect</h2>
-                        <p class="text-white-50">
-                            Based in Lucknow, Uttar Pradesh — dedicated to advancing medical AI.
-                            Reach out for collaborations, research partnerships, or technical support.
-                        </p>
-                        <div class="contact-links mt-4">
-                            <a href="mailto:support@medpredict.ai" class="contact-link">
-                                <i class="bi bi-envelope-fill"></i>
-                                support@medpredict.ai
-                            </a>
-                            <a href="#" class="contact-link">
-                                <i class="bi bi-geo-alt-fill"></i>
-                                Lucknow, Uttar Pradesh, India
-                            </a>
+<!-- ─── STATS TICKER ──────────────────────────────────────── -->
+<div class="stats-ticker">
+    <div class="ticker-track">
+        <span><i class="bi bi-heart-pulse-fill text-danger me-2"></i>Heart Disease Model — UCI Dataset</span>
+        <span><i class="bi bi-droplet-fill me-2" style="color:var(--blue)"></i>Diabetes Model — Pima Indian Dataset</span>
+        <span><i class="bi bi-cpu me-2" style="color:var(--green)"></i>Random Forest Classifier</span>
+        <span><i class="bi bi-shield-check-fill me-2" style="color:var(--blue)"></i>Clinically Validated Biomarkers</span>
+        <span><i class="bi bi-lightbulb-fill me-2" style="color:#fbbf24"></i>Explainable AI — SHAP &amp; Rule-Based</span>
+        <span><i class="bi bi-bar-chart-fill me-2" style="color:var(--green)"></i>Real-time Confidence Scoring</span>
+        <span><i class="bi bi-heart-pulse-fill text-danger me-2"></i>Heart Disease Model — UCI Dataset</span>
+        <span><i class="bi bi-droplet-fill me-2" style="color:var(--blue)"></i>Diabetes Model — Pima Indian Dataset</span>
+        <span><i class="bi bi-cpu me-2" style="color:var(--green)"></i>Random Forest Classifier</span>
+        <span><i class="bi bi-shield-check-fill me-2" style="color:var(--blue)"></i>Clinically Validated Biomarkers</span>
+        <span><i class="bi bi-lightbulb-fill me-2" style="color:#fbbf24"></i>Explainable AI — SHAP &amp; Rule-Based</span>
+        <span><i class="bi bi-bar-chart-fill me-2" style="color:var(--green)"></i>Real-time Confidence Scoring</span>
+    </div>
+</div>
+
+<!-- ─── ABOUT ─────────────────────────────────────────────── -->
+<section id="about" class="about-section section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 order-lg-2">
+                <div class="about-image-frame">
+                    <img src="{{ url_for('static', filename='about_image.png') }}" alt="Clinical AI Interface" class="about-img">
+                    <div class="about-img-badge">
+                        <i class="bi bi-shield-check-fill"></i>
+                        <div>
+                            <strong>Clinically Validated</strong>
+                            <small>UCI &amp; Pima Datasets</small>
                         </div>
                     </div>
-                    <div class="col-md-5 text-md-end">
-                        <div class="footer-brand">
-                            <div class="footer-logo">MED<span>PREDICT</span></div>
-                            <p class="text-white-50 small mt-2">XAI-Powered Clinical Diagnostics</p>
-                            <p class="text-white-50 small">© 2026 MedPredict AI. All Rights Reserved.</p>
-                            <div class="footer-badges mt-3">
-                                <span class="footer-badge">B.Tech Final Year Project</span>
-                            </div>
+                    <div class="about-accent-lines"></div>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <span class="section-eyebrow">Precision Health Technology</span>
+                <h2 class="section-title">The Intelligence<br>Behind the Diagnosis</h2>
+                <p class="section-sub">
+                    MedPredict combines Random Forest machine learning with Explainable AI to deliver 
+                    transparent, actionable clinical predictions. Built on two landmark medical datasets 
+                    — the UCI Heart Disease dataset and the Pima Indian Diabetes dataset.
+                </p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="bi bi-cpu"></i></div>
+                        <div>
+                            <h5>Explainable AI (XAI)</h5>
+                            <p>Rule-based reasoning reveals exactly which biomarkers contribute to high-risk predictions, making AI decisions transparent for clinicians.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="bi bi-database-check"></i></div>
+                        <div>
+                            <h5>Dual Disease Coverage</h5>
+                            <p>Independently trained models for cardiac risk (13 features) and diabetes screening (8 features) using validated clinical datasets.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="bi bi-bar-chart-steps"></i></div>
+                        <div>
+                            <h5>Interactive Visualizations</h5>
+                            <p>Real-time biomarker impact charts, confidence rings, and risk gauges transform raw predictions into meaningful clinical insights.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="bi bi-printer"></i></div>
+                        <div>
+                            <h5>Printable Clinical Reports</h5>
+                            <p>Every result generates a formatted diagnostic report ready for patient records, complete with risk factors and AI explanations.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+<!-- ─── FEATURES GRID ─────────────────────────────────────── -->
+<section id="features" class="features-section section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-eyebrow">System Capabilities</span>
+            <h2 class="section-title">Built for Clinical Precision</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feat-card">
+                    <div class="feat-icon feat-icon-red"><i class="bi bi-heart-pulse-fill"></i></div>
+                    <h4>Cardiac Risk Model</h4>
+                    <p>Analyses 13 clinical biomarkers including cholesterol, ECG readings, angina, and thalassemia — using the UCI Heart Disease dataset.</p>
+                    <div class="feat-tag">13 Input Features</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feat-card">
+                    <div class="feat-icon feat-icon-blue"><i class="bi bi-droplet-fill"></i></div>
+                    <h4>Diabetes Screening Model</h4>
+                    <p>Evaluates 8 metabolic indicators including glucose, BMI, insulin, and pregnancy history from the Pima Indian Diabetes dataset.</p>
+                    <div class="feat-tag">8 Input Features</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feat-card">
+                    <div class="feat-icon feat-icon-green"><i class="bi bi-lightbulb-fill"></i></div>
+                    <h4>Explainable AI Engine</h4>
+                    <p>Beyond probability scores — the system identifies and explains the specific biomarkers driving each prediction decision.</p>
+                    <div class="feat-tag">SHAP + Rule-Based XAI</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feat-card">
+                    <div class="feat-icon feat-icon-yellow"><i class="bi bi-graph-up-arrow"></i></div>
+                    <h4>Confidence Scoring</h4>
+                    <p>Every prediction is backed by a probability confidence score derived from Random Forest's probabilistic output, visualized in real-time.</p>
+                    <div class="feat-tag">Probability-Based</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feat-card">
+                    <div class="feat-icon feat-icon-blue"><i class="bi bi-bar-chart-fill"></i></div>
+                    <h4>Biomarker Visualization</h4>
+                    <p>Dynamic charts show the relative impact of each input feature, enabling clinicians to see which factors matter most in each assessment.</p>
+                    <div class="feat-tag">Chart.js Powered</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feat-card">
+                    <div class="feat-icon feat-icon-green"><i class="bi bi-file-earmark-medical-fill"></i></div>
+                    <h4>Clinical Report Export</h4>
+                    <p>Instantly generate print-ready diagnostic reports with patient info, risk assessment, XAI factors, and clinical disclaimers included.</p>
+                    <div class="feat-tag">Print-Ready PDF</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── PATIENT INFO BAR ──────────────────────────────────── -->
+<section id="testing" class="testing-section section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-eyebrow">AI Clinical Engine</span>
+            <h2 class="section-title">Run a Diagnostic Analysis</h2>
+            <p class="section-sub mx-auto" style="max-width:520px">
+                Enter patient details and biomarker values below. 
+                The AI engine will return a risk assessment with explainable factors.
+            </p>
+        </div>
+
+        <!-- Patient Info Card -->
+        <div class="patient-info-card mb-4">
+            <div class="pic-header">
+                <i class="bi bi-person-badge-fill me-2"></i>
+                <span>Session Information</span>
+                <small class="ms-auto text-muted">Required for all reports</small>
+            </div>
+            <div class="row g-3 p-3">
+                <div class="col-md-6">
+                    <label class="form-label-custom">Patient Name <span class="req">*</span></label>
+                    <input type="text" id="pName" class="form-control-custom" placeholder="e.g. Rajesh Kumar">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label-custom">Laboratory / Clinic Name <span class="req">*</span></label>
+                    <input type="text" id="lName" class="form-control-custom" placeholder="e.g. City Diagnostics, Lucknow">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs diag-tabs mb-4" id="diagTabs">
+            <li class="nav-item">
+                <button class="nav-link active" id="heartTab" data-bs-toggle="tab" data-bs-target="#heartPanel" type="button">
+                    <i class="bi bi-heart-pulse-fill me-2 text-danger"></i>Cardiac Risk Assessment
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="diabTab" data-bs-toggle="tab" data-bs-target="#diabPanel" type="button">
+                    <i class="bi bi-droplet-fill me-2" style="color:var(--blue)"></i>Diabetes Screening
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- ── HEART FORM ──────────────────────────── -->
+            <div class="tab-pane fade show active" id="heartPanel">
+                <div class="diag-card">
+                    <div class="diag-card-header diag-header-heart">
+                        <i class="bi bi-heart-pulse-fill me-2"></i>Cardiac Biomarker Input
+                        <span class="ms-auto badge-model">Random Forest · 13 Features · UCI Dataset</span>
+                    </div>
+                    <form id="heartForm" class="p-4">
+                        <div class="row g-3">
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Age (years)</label>
+                                <input type="number" name="age" class="form-control-custom" placeholder="e.g. 52" required min="1" max="120">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Sex <span class="hint">(1=Male, 0=Female)</span></label>
+                                <select name="sex" class="form-control-custom" required>
+                                    <option value="">Select</option>
+                                    <option value="1">Male</option>
+                                    <option value="0">Female</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Chest Pain Type <span class="hint">(0–3)</span></label>
+                                <select name="cp" class="form-control-custom" required>
+                                    <option value="">Select</option>
+                                    <option value="0">0 — Typical Angina</option>
+                                    <option value="1">1 — Atypical Angina</option>
+                                    <option value="2">2 — Non-Anginal</option>
+                                    <option value="3">3 — Asymptomatic</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Resting Blood Pressure <span class="hint">(mmHg)</span></label>
+                                <input type="number" name="trestbps" class="form-control-custom" placeholder="e.g. 130" required min="60" max="250">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Serum Cholesterol <span class="hint">(mg/dL)</span></label>
+                                <input type="number" name="chol" class="form-control-custom" placeholder="e.g. 260" required min="100" max="600">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Fasting Blood Sugar</label>
+                                <select name="fbs" class="form-control-custom" required>
+                                    <option value="">Select</option>
+                                    <option value="1">1 — &gt;120 mg/dL</option>
+                                    <option value="0">0 — ≤120 mg/dL</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Resting ECG <span class="hint">(0–2)</span></label>
+                                <select name="restecg" class="form-control-custom" required>
+                                    <option value="">Select</option>
+                                    <option value="0">0 — Normal</option>
+                                    <option value="1">1 — ST-T Abnormality</option>
+                                    <option value="2">2 — LV Hypertrophy</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Max Heart Rate <span class="hint">(bpm)</span></label>
+                                <input type="number" name="thalach" class="form-control-custom" placeholder="e.g. 160" required min="60" max="250">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Exercise-Induced Angina</label>
+                                <select name="exang" class="form-control-custom" required>
+                                    <option value="">Select</option>
+                                    <option value="1">1 — Yes</option>
+                                    <option value="0">0 — No</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">ST Depression <span class="hint">(Oldpeak)</span></label>
+                                <input type="number" name="oldpeak" step="0.1" class="form-control-custom" placeholder="e.g. 1.4" required min="0" max="10">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">ST Slope <span class="hint">(0–2)</span></label>
+                                <select name="slope" class="form-control-custom" required>
+                                    <option value="">Select</option>
+                                    <option value="0">0 — Upsloping</option>
+                                    <option value="1">1 — Flat</option>
+                                    <option value="2">2 — Downsloping</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Fluoroscopy Vessels <span class="hint">(0–3)</span></label>
+                                <select name="ca" class="form-control-custom" required>
+                                    <option value="">Select</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Thalassemia <span class="hint">(1–3)</span></label>
+                                <select name="thal" class="form-control-custom" required>
+                                    <option value="">Select</option>
+                                    <option value="1">1 — Normal</option>
+                                    <option value="2">2 — Fixed Defect</option>
+                                    <option value="3">3 — Reversable Defect</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mt-4 align-items-center">
+                            <button type="button" class="btn btn-diag btn-diag-heart" onclick="generateReport('heart')">
+                                <i class="bi bi-heart-pulse-fill me-2"></i>Run Cardiac Analysis
+                            </button>
+                            <button type="reset" class="btn btn-ghost-sm">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>Clear
+                            </button>
+                            <div class="ms-auto model-badge-inline">
+                                <i class="bi bi-cpu me-1"></i>Random Forest · 13 features
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ── DIABETES FORM ───────────────────────── -->
+            <div class="tab-pane fade" id="diabPanel">
+                <div class="diag-card">
+                    <div class="diag-card-header diag-header-diab">
+                        <i class="bi bi-droplet-fill me-2"></i>Metabolic Biomarker Input
+                        <span class="ms-auto badge-model">Random Forest · 8 Features · Pima Dataset</span>
+                    </div>
+                    <form id="diabetesForm" class="p-4">
+                        <div class="row g-3">
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Pregnancies <span class="hint">(count)</span></label>
+                                <input type="number" name="preg" class="form-control-custom" placeholder="e.g. 2" required min="0" max="20">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Plasma Glucose <span class="hint">(mg/dL)</span></label>
+                                <input type="number" name="glucose" class="form-control-custom" placeholder="e.g. 148" required min="0" max="400">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Diastolic BP <span class="hint">(mmHg)</span></label>
+                                <input type="number" name="bp" class="form-control-custom" placeholder="e.g. 72" required min="0" max="200">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Skin Thickness <span class="hint">(mm)</span></label>
+                                <input type="number" name="skin" class="form-control-custom" placeholder="e.g. 35" required min="0" max="100">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Serum Insulin <span class="hint">(µU/mL)</span></label>
+                                <input type="number" name="insulin" class="form-control-custom" placeholder="e.g. 0" required min="0" max="900">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">BMI <span class="hint">(kg/m²)</span></label>
+                                <input type="number" name="bmi" step="0.1" class="form-control-custom" placeholder="e.g. 33.6" required min="10" max="80">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Diabetes Pedigree Function</label>
+                                <input type="number" name="dpf" step="0.001" class="form-control-custom" placeholder="e.g. 0.627" required min="0" max="3">
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <label class="form-label-custom">Age (years)</label>
+                                <input type="number" name="age" class="form-control-custom" placeholder="e.g. 50" required min="1" max="120">
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mt-4 align-items-center">
+                            <button type="button" class="btn btn-diag btn-diag-diabetes" onclick="generateReport('diabetes')">
+                                <i class="bi bi-droplet-fill me-2"></i>Run Diabetes Screening
+                            </button>
+                            <button type="reset" class="btn btn-ghost-sm">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>Clear
+                            </button>
+                            <div class="ms-auto model-badge-inline">
+                                <i class="bi bi-cpu me-1"></i>Random Forest · 8 features
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div><!-- /tab-content -->
+    </div>
+</section>
+
+<!-- ─── REPORT MODAL ──────────────────────────────────────── -->
+<div class="modal fade" id="reportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content report-modal">
+
+            <!-- Modal Header -->
+            <div class="report-modal-header">
+                <div class="report-header-logo">
+                    <i class="bi bi-activity me-2" style="color:var(--blue)"></i>
+                    <span class="brand-med">MED</span><span class="brand-predict">PREDICT</span>
+                    <span class="brand-dot"></span>
+                </div>
+                <div class="report-header-meta ms-3">
+                    <span class="report-status-badge" id="reportStatusBadge">
+                        <i class="bi bi-clock me-1"></i>Processing
+                    </span>
+                </div>
+                <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-0">
+
+                <!-- Loading State -->
+                <div id="modalLoading" class="text-center py-5 px-4">
+                    <div class="loading-pulse mb-4">
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring pulse-ring-2"></div>
+                        <i class="bi bi-cpu loading-icon"></i>
+                    </div>
+                    <h5 class="text-white mb-2">Running AI Diagnostic Engine</h5>
+                    <p class="text-muted small">Processing biomarkers · Scaling features · Running inference...</p>
+                    <div class="loading-progress mt-3">
+                        <div class="loading-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Result Content -->
+                <div id="modalResult" style="display:none;">
+
+                    <!-- Top Patient Strip -->
+                    <div class="modal-patient-strip">
+                        <div class="row g-2">
+                            <div class="col-6 col-md-3">
+                                <div class="report-info-pill">
+                                    <span class="rip-label"><i class="bi bi-person me-1"></i>Patient</span>
+                                    <span class="rip-value" id="outName">—</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="report-info-pill">
+                                    <span class="rip-label"><i class="bi bi-building-fill-cross me-1"></i>Laboratory</span>
+                                    <span class="rip-value" id="outLab">—</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="report-info-pill">
+                                    <span class="rip-label"><i class="bi bi-calendar3 me-1"></i>Report Date</span>
+                                    <span class="rip-value" id="outDate">—</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="report-info-pill">
+                                    <span class="rip-label"><i class="bi bi-cpu me-1"></i>AI Model</span>
+                                    <span class="rip-value" id="outModel">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-result-body p-4">
+
+                        <!-- PRIMARY RESULT ALERT -->
+                        <div id="resultAlert" class="result-alert mb-4">
+                            <div class="result-alert-icon" id="outIcon">
+                                <i class="bi bi-heart-pulse-fill"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="result-alert-label">AI Assessment Result</div>
+                                <div class="result-alert-status" id="outResult">—</div>
+                                <div class="result-alert-sub" id="outSubtext">Powered by Random Forest Classifier</div>
+                            </div>
+                            <div class="result-confidence ms-auto">
+                                <div class="confidence-ring">
+                                    <svg viewBox="0 0 60 60">
+                                        <circle cx="30" cy="30" r="25" class="conf-track"></circle>
+                                        <circle cx="30" cy="30" r="25" stroke-dasharray="157" stroke-dashoffset="157" id="confCircle"></circle>
+                                    </svg>
+                                    <span id="outConfidenceText">0%</span>
+                                </div>
+                                <small>AI Confidence</small>
+                            </div>
+                        </div>
+
+                        <!-- VISUALIZATION GRID -->
+                        <div class="viz-section mb-4">
+                            <div class="viz-section-title">
+                                <i class="bi bi-bar-chart-fill me-2"></i>Diagnostic Visualizations
+                            </div>
+                            <div class="row g-3">
+                                <!-- Donut / Gauge -->
+                                <div class="col-md-4">
+                                    <div class="chart-card">
+                                        <div class="chart-card-label">Risk vs. Safety Score</div>
+                                        <div class="chart-container-sm">
+                                            <canvas id="riskDonutChart"></canvas>
+                                        </div>
+                                        <div class="chart-legend">
+                                            <span><i class="bi bi-circle-fill" id="legendRisk"></i> Risk</span>
+                                            <span><i class="bi bi-circle-fill" style="color:#0e2d50"></i> Healthy</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Bar Chart: Biomarker Influence -->
+                                <div class="col-md-8">
+                                    <div class="chart-card">
+                                        <div class="chart-card-label">Biomarker Impact Analysis (XAI)</div>
+                                        <div class="chart-container-bar">
+                                            <canvas id="factorBarChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Risk Gauge -->
+                                <div class="col-md-6">
+                                    <div class="chart-card">
+                                        <div class="chart-card-label">Risk Level Gauge</div>
+                                        <div class="chart-container-sm">
+                                            <canvas id="riskGaugeChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Radar Chart -->
+                                <div class="col-md-6">
+                                    <div class="chart-card">
+                                        <div class="chart-card-label">Biomarker Radar Profile</div>
+                                        <div class="chart-container-sm">
+                                            <canvas id="radarChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- XAI EXPLANATION -->
+                        <div class="xai-box mb-4">
+                            <div class="xai-header">
+                                <i class="bi bi-lightbulb-fill me-2"></i>
+                                Explainable AI — Contributing Biomarker Factors
+                            </div>
+                            <div class="xai-body">
+                                <p id="outXAI" class="xai-text mb-0">—</p>
+                            </div>
+                        </div>
+
+                        <!-- RISK FACTOR PILLS -->
+                        <div id="riskFactorSection" class="risk-factor-section mb-4" style="display:none;">
+                            <div class="rfs-title"><i class="bi bi-exclamation-circle me-2"></i>Identified Risk Markers</div>
+                            <div id="riskFactorPills" class="rfs-pills"></div>
+                        </div>
+
+                        <!-- RECOMMENDATION BOX -->
+                        <div id="recommendationBox" class="recommendation-box mb-4">
+                            <div class="rec-header"><i class="bi bi-clipboard2-pulse-fill me-2"></i>Clinical Recommendation</div>
+                            <p id="outRecommendation" class="rec-text mb-0">—</p>
+                        </div>
+
+                        <!-- DISCLAIMER -->
+                        <div class="disclaimer-box mb-4">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            <strong>Clinical Disclaimer:</strong> This AI assessment is a decision-support tool only.
+                            All results must be interpreted by a licensed healthcare professional.
+                            Do not use as the sole basis for clinical decisions or treatment planning.
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+                        <div class="d-flex gap-3 flex-wrap">
+                            <button class="btn btn-primary-custom" onclick="window.print()">
+                                <i class="bi bi-printer-fill me-2"></i>Print Report
+                            </button>
+                            <button class="btn btn-ghost-custom" id="downloadBtn" onclick="downloadReport()">
+                                <i class="bi bi-download me-2"></i>Export Summary
+                            </button>
+                            <button class="btn btn-ghost-custom ms-auto" data-bs-dismiss="modal">
+                                Close
+                            </button>
+                        </div>
+
+                    </div><!-- /modal-result-body -->
+                </div><!-- /modalResult -->
+
+            </div><!-- /modal-body -->
+        </div>
+    </div>
+</div>
+
+<!-- ─── CONTACT ───────────────────────────────────────────── -->
+<section id="contact" class="contact-section section-padding">
+    <div class="container">
+        <div class="contact-card">
+            <div class="row g-5 align-items-center">
+                <div class="col-md-7">
+                    <span class="section-eyebrow" style="color:#60a5fa">Get In Touch</span>
+                    <h2 class="section-title text-white mt-2">Let's Connect</h2>
+                    <p class="text-white-50 mb-4">
+                        Based in Lucknow, Uttar Pradesh — dedicated to advancing medical AI.
+                        Reach out for collaborations, research partnerships, or technical discussions.
+                    </p>
+                    <div class="contact-links">
+                        <a href="mailto:shubham79854@gmail.com" class="contact-link">
+                            <i class="bi bi-envelope-fill"></i>
+                            shubham79854@gmail.com
+                        </a>
+                        <a href="https://www.google.com/maps/place/KIPM-College+of+Engineering+and+Technology/@26.7411108,83.2696546,20z/data=!4m16!1m9!4m8!1m0!1m6!1m2!1s0x399147484fce688b:0x81196201753b1789!2sKIPM-College+of+Engineering+and+Technology,+Bl+1+%26+2,+Sector+9,+gida,+Jhungia,+Uttar+Pradesh+273209!2m2!1d83.2702459!2d26.7411107!3m5!1s0x399147484fce688b:0x81196201753b1789!8m2!3d26.7411107!4d83.2702459!16s%2Fg%2F11c6q8k8dw?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D" class="contact-link">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            Gorakhpur, Uttar Pradesh, India
+                        </a>
+                        <a href="https://github.com/shubhamsingh87" class="contact-link">
+                            <i class="bi bi-github"></i>
+                            https://github.com/shubhamsingh87
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-5 text-md-end">
+                    <div class="footer-logo">MED<span>PREDICT</span></div>
+                    <p class="text-white-50 small mt-2">XAI-Powered Clinical Diagnostics</p>
+                    <div class="footer-badges mt-3 d-flex flex-wrap gap-2 justify-content-md-end">
+                        <span class="footer-badge"><i class="bi bi-mortarboard-fill me-1"></i>B.Tech Final Year 2026</span>
+                        <span class="footer-badge"><i class="bi bi-cpu me-1"></i>Flask + Random Forest</span>
+                    </div>
+                    <p class="text-white-50 small mt-3 mb-0">© 2026 MedPredict AI. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
 </body>
 </html>
